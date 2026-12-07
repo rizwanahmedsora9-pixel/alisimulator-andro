@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #0b0c0f;
+    color: #eceef2;
+    font-family: var(--font-sans);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  select,
+  input {
+    font-family: inherit;
+  }
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-x {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Tactile matte hardware key surface — zero heavy outer shadow */
+.hw-key {
+  background: linear-gradient(180deg, #21252e 0%, #1a1d24 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hw-key:hover {
+  background: linear-gradient(180deg, #282d38 0%, #20242d 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.hw-key:active {
+  transform: scale(0.96);
+  background: #161920;
+}
+
+.hw-key-accent {
+  background: linear-gradient(180deg, #3c8df6 0%, #256fd4 100%);
+  border: 1px solid rgba(147, 197, 253, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: filter 140ms ease, transform 100ms ease;
+}
+
+.hw-key-accent:hover {
+  filter: brightness(1.08);
+}
+
+.hw-key-accent:active {
+  transform: scale(0.95);
+  filter: brightness(0.95);
+}
+
+/* Clean, modern OSD header bar (subtle luminance step, no dated heavy bevel) */
+.osd-bar {
+  background: linear-gradient(180deg, #1b3a63 0%, #122947 100%);
+  border-color: rgba(125, 179, 245, 0.26);
+}
+
+/* Brushed slate dock deck inside the TV screen */
+.osd-deck {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.03) 48%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

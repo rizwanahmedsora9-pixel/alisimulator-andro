@@ -1,0 +1,6 @@
+{
+  "name": "AliSim MIPS32-LE",
+  "description": "Responsive Android-ready ALi MIPS32-LE set-top box firmware simulator with portrait and landscape layouts, IR remote, front panel LEDs, and NCRC ABS chunk inspector.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
